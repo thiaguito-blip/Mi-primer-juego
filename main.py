@@ -42,7 +42,7 @@ fuente_final = pygame.font.Font("freesansbold.ttf",40)
 
 #Funcion que muestre el texto final
 def texto_final():
-    mi_fuente_final = fuente_final.render("GAME OVER",True, (255,255,255))
+    mi_fuente_final = fuente_final.render("GAME OVER ", True, (255,255,255))
     pantalla.blit(mi_fuente_final, (270,300))
 
 #Bala variables
@@ -89,13 +89,18 @@ def hay_colision(x_1,y_1,x_2,y_2):
     else:
         return False
     
-    
+
+reloj = pygame.time.Clock()
+
 #LOOP DEL JUGO
 se_ejecuta = True
 while se_ejecuta:  #ESTE WHILE VA ACTUALIZANDO LO QUE PASA EN LA PANTALLA
     #Fondo de juego
     pantalla.blit(fondo, (0,0))
-    
+
+    #Control de FPS a 60
+    #reloj.tick(60)
+
     #Iterar evento
     for evento in pygame.event.get():
         
@@ -126,8 +131,7 @@ while se_ejecuta:  #ESTE WHILE VA ACTUALIZANDO LO QUE PASA EN LA PANTALLA
             if evento.key == pygame.K_LEFT or evento.key == pygame.K_RIGHT:
                 posicion_x_jugador_cambio = 0
             elif evento.key == pygame.K_UP or evento.key == pygame.K_DOWN:
-                posicion_y_jugador_cambio = 0
-    
+                posicion_y_jugador_cambio = 0    
                 
     #modificacion de variables de posicion de jugador
     posicion_x_jugador += posicion_x_jugador_cambio
@@ -194,7 +198,9 @@ while se_ejecuta:  #ESTE WHILE VA ACTUALIZANDO LO QUE PASA EN LA PANTALLA
     #Modificacion de posicion jugador
     jugador(posicion_x_jugador,posicion_y_jugador)
 
-    
+    #Mostramos el puntaje
+    mostar_puntaje(texto_x, texto_y)
+
     #Actualizar pantalla
     pygame.display.update() 
 
